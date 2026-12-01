@@ -1,4 +1,15 @@
 {
+  "headers": [
+    {
+      "source": "/files/vecticum-portalo-prenumeratos-taisykles.pdf",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        }
+      ]
+    }
+  ],
   "redirects": [
     {
       "source": "/naujienos/dienpinigiu-skaiciuokle",

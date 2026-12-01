@@ -1,0 +1,442 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+export const prerender = true;
+
+// Trys pagrindiniai moduliai
+const modules = [
+  {
+    key: "docs",
+    title: "Dokumentų valdymas",
+    sub: "Pasirašymas · versijos · atsekamumas",
+    color: "#3C7099",
+    soft: "#eaf2f8",
+    icon: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6",
+  },
+  {
+    key: "hr",
+    title: "Personalo valdymas",
+    sub: "Atostogos · sutartys · savitarna",
+    color: "#C81E6A",
+    soft: "#fcebf3",
+    icon: "M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z",
+  },
+  {
+    key: "invoice",
+    title: "Sąskaitų valdymas",
+    sub: "Atpažinimas · tvirtinimas",
+    color: "#2f9e6f",
+    soft: "#e8f6ef",
+    icon: "M6 2h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z",
+  },
+];
+
+// Jungtys branduolys -> modulis (viewBox 540 x 486). Naudojamos animacijai.
+const links = [
+  { x1: 270, y1: 172, x2: 270, y2: 120, color: "#3C7099", begin: "0s" },
+  { x1: 228, y1: 277, x2: 150, y2: 352, color: "#C81E6A", begin: "0.9s" },
+  { x1: 312, y1: 277, x2: 390, y2: 352, color: "#2f9e6f", begin: "1.8s" },
+];
+
+const cardPos: Record<string, string> = {
+  docs: "top:7%; left:50%; transform:translateX(-50%);",
+  hr: "bottom:11%; left:3%;",
+  invoice: "bottom:11%; right:3%;",
+};
+const labelPos: Record<string, string> = {
+  docs: "top:1%; left:50%; transform:translateX(-50%);",
+  hr: "bottom:3.5%; left:10%;",
+  invoice: "bottom:3.5%; right:10%;",
+};
+---
+
+<MainLayout
+  title="Hero vizualo variantai (peržiūra) | Vecticum"
+  description="Vidinė hero bloko vizualo variantų peržiūra."
+  noIndex={true}
+>
+  <style>
+    .hv-wrap { font-family: Inter, system-ui, sans-serif; }
+
+    .hvD-stage {
+      position:relative; width:100%; max-width:560px; aspect-ratio:1 / 0.9; margin:0 auto;
+      border-radius:28px; overflow:hidden;
+      background:
+        radial-gradient(420px circle at 24% 18%, rgba(60,112,153,0.12), transparent 66%),
+        radial-gradient(420px circle at 82% 86%, rgba(200,30,106,0.10), transparent 66%),
+        linear-gradient(180deg,#ffffff 0%, #f4f8fb 100%);
+      border:1px solid rgba(148,163,184,0.2);
+      box-shadow:0 36px 70px -34px rgba(15,23,42,0.34);
+    }
+    .hvD-stage--premium {
+      background:
+        radial-gradient(440px circle at 22% 16%, rgba(60,112,153,0.55), transparent 64%),
+        radial-gradient(440px circle at 84% 88%, rgba(200,30,106,0.32), transparent 64%),
+        linear-gradient(160deg,#243f5a 0%, #16293d 100%);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+    .hvD-svg { position:absolute; inset:0; width:100%; height:100%; z-index:1; }
+
+    .hvD-core {
+      position:absolute; top:48%; left:50%; transform:translate(-50%,-50%);
+      width:122px; height:122px; border-radius:50%; background:#fff; z-index:4;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 20px 44px -18px rgba(60,112,153,0.5), inset 0 0 0 1px rgba(148,163,184,0.14);
+    }
+    .hvD-core::before {
+      content:""; position:absolute; inset:-9px; border-radius:50%;
+      border:1.5px dashed rgba(60,112,153,0.3); animation:hvSpin 24s linear infinite;
+    }
+    @keyframes hvSpin { to { transform:rotate(360deg); } }
+    .hvD-corelabel {
+      position:absolute; top:calc(48% + 74px); left:50%; transform:translateX(-50%);
+      z-index:5; text-align:center; white-space:nowrap;
+    }
+
+    .hvD-card {
+      position:absolute; z-index:5; background:#fff; border-radius:16px;
+      border:1px solid rgba(148,163,184,0.2); padding:12px 13px; width:208px;
+      box-shadow:0 18px 36px -18px rgba(15,23,42,0.4);
+      animation:hvFloat 6s ease-in-out infinite;
+    }
+    .hvD-card--hr { animation-delay:-2s; }
+    .hvD-card--invoice { animation-delay:-4s; }
+    @keyframes hvFloat { 0%,100%{ transform:translateY(0) translateX(var(--tx,0)); } 50%{ transform:translateY(-6px) translateX(var(--tx,0)); } }
+    .hvD-card--docs { --tx:-50%; }
+
+    .hvD-ico { width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .hvD-label { position:absolute; z-index:6; font-size:11px; font-weight:800; letter-spacing:0.08em; text-transform:uppercase; white-space:nowrap; }
+    .hvD-badge {
+      position:absolute; z-index:6; width:42px; height:42px; border-radius:50%; background:#fff;
+      display:flex; align-items:center; justify-content:center;
+      box-shadow:0 14px 28px -14px rgba(15,23,42,0.4); border:1px solid rgba(148,163,184,0.18);
+      animation:hvFloat 7s ease-in-out infinite;
+    }
+    .hvD-badge--b { animation-delay:-2.5s; }
+    .hvD-badge--c { animation-delay:-4s; }
+    .hvD-badge--d { animation-delay:-5.5s; }
+    .hvD-grid-cells { display:grid; grid-template-columns:repeat(6,1fr); gap:3px; }
+    .hvD-grid-cells span { aspect-ratio:1; border-radius:3px; background:#e2e8f0; }
+    .hvD-grid-cells span.on { background:#3C7099; }
+    .hvD-flow { filter:drop-shadow(0 0 4px currentColor); }
+
+    /* ---------- Variantas E: reali nuotrauka + plaukiojančios kortelės ---------- */
+    .hvE-stage { position:relative; width:100%; max-width:640px; margin:0 auto; aspect-ratio:16 / 11; }
+    .hvE-arc {
+      position:absolute; left:-10%; top:8%; width:74%; height:84%;
+      border-radius:50%; border:38px solid rgba(60,112,153,0.08); z-index:0;
+    }
+    .hvE-arc2 {
+      position:absolute; right:4%; bottom:-6%; width:20%; height:28%;
+      border-radius:50%; border:10px solid rgba(200,30,106,0.10); z-index:0;
+    }
+    .hvE-photo {
+      position:absolute; left:15%; top:5%; width:70%; height:88%; z-index:1;
+      border-radius:22px; overflow:hidden; box-shadow:0 40px 70px -30px rgba(15,23,42,0.4);
+      border:5px solid #fff;
+    }
+    .hvE-photo img { width:100%; height:100%; object-fit:cover; display:block; }
+    .hvE-card {
+      position:absolute; z-index:3; background:#fff; border-radius:16px; width:182px; padding:12px 13px;
+      border:1px solid rgba(148,163,184,0.18); box-shadow:0 22px 44px -22px rgba(15,23,42,0.45);
+      animation:hvFloat 6.5s ease-in-out infinite;
+    }
+    .hvE-card--b { animation-delay:-2.2s; }
+    .hvE-card--c { animation-delay:-4s; }
+    .hvE-card--d { animation-delay:-5.5s; }
+    .hvE-chip { width:30px; height:30px; border-radius:9px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .hvE-title { font-size:12px; font-weight:700; color:#0f172a; line-height:1.15; }
+    .hvE-status { margin-top:10px; display:flex; align-items:center; gap:7px; font-size:10.5px; }
+    .hvE-node { fill:#fff; stroke:#3C7099; stroke-width:2; }
+  </style>
+
+  <div class="hv-wrap max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+    <header class="mb-12 text-center">
+      <span class="inline-block text-sm font-semibold uppercase tracking-wide text-[#3C7099]">Vidinė peržiūra — Variantas D</span>
+      <h1 class="mt-2 text-3xl sm:text-4xl font-bold text-gray-900">Hero vizualas: „viena sistema — trys sprendimai"</h1>
+      <p class="mt-3 text-gray-600 max-w-2xl mx-auto">
+        VECTICUM branduolys centre, aplink — <strong>dokumentų</strong>, <strong>personalo</strong> ir <strong>sąskaitų valdymo</strong> moduliai.
+        Animuoti taškeliai rodo, kaip duomenys keliauja iš sistemos į modulius ir atgal. Žemiau — kelios D opcijos.
+      </p>
+    </header>
+
+    <div class="space-y-20">
+
+      <!-- ===== E: Reali nuotrauka + plaukiojančios kortelės ===== -->
+      <section>
+        <div class="mb-5">
+          <h2 class="text-xl font-bold text-gray-900">Variantas E — reali nuotrauka + kortelės <span class="ml-1 align-middle text-xs font-semibold text-[#C81E6A] bg-[#fcebf3] px-2 py-0.5 rounded-full">pagal naują pavyzdį</span></h2>
+          <p class="text-sm text-gray-600">Centre — reali nuotrauka, aplink plaukiojančios kortelės: procesų automatizavimas, personalas, sąskaitų tvirtinimas ir sistemos UI. Brandbook spalvos (mėlyna/rožinė), ne violetinė.</p>
+        </div>
+
+        <div class="hvE-stage">
+          <div class="hvE-arc" aria-hidden="true"></div>
+          <div class="hvE-arc2" aria-hidden="true"></div>
+
+          <!-- Centrinė reali nuotrauka -->
+          <div class="hvE-photo">
+            <img src="/media/hero-office-team.webp" alt="Verslo komanda naudoja VECTICUM sistemą" loading="lazy" decoding="async" />
+          </div>
+
+          <!-- Viršus kairė: Dokumentų valdymas -->
+          <div class="hvE-card" style="top:3%; left:-4%;">
+            <div class="flex items-center gap-2.5">
+              <span class="hvE-chip" style="background:#eaf2f8; color:#3C7099;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z M14 2v6h6"/></svg>
+              </span>
+              <span class="hvE-title">Dokumentų valdymas</span>
+            </div>
+            <div class="hvE-status">
+              <span class="flex items-center justify-center w-4 h-4 rounded-full bg-[#2f9e6f] text-white"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+              <span class="text-gray-600 font-semibold">Sutartis.pdf</span>
+              <span class="ml-auto text-gray-400">Pasirašyta</span>
+            </div>
+          </div>
+
+          <!-- Viršus dešinė: Personalo valdymas -->
+          <div class="hvE-card hvE-card--b" style="top:3%; right:-4%;">
+            <div class="flex items-center gap-2.5">
+              <span class="hvE-chip" style="background:#fcebf3; color:#C81E6A;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"/></svg>
+              </span>
+              <span class="hvE-title">Personalo valdymas</span>
+            </div>
+            <div class="hvE-status">
+              <span class="flex -space-x-1.5">
+                <span class="w-4 h-4 rounded-full bg-[#C81E6A] ring-2 ring-white"></span>
+                <span class="w-4 h-4 rounded-full bg-[#3C7099] ring-2 ring-white"></span>
+              </span>
+              <span class="text-gray-600 font-semibold">Atostogos</span>
+              <span class="ml-auto text-gray-400">Patvirtinta</span>
+            </div>
+          </div>
+
+          <!-- Apačia kairė: Sąskaitų valdymas -->
+          <div class="hvE-card hvE-card--c" style="bottom:3%; left:-4%;">
+            <div class="flex items-center gap-2.5">
+              <span class="hvE-chip" style="background:#e8f6ef; color:#2f9e6f;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/></svg>
+              </span>
+              <span class="hvE-title">Sąskaitų valdymas</span>
+            </div>
+            <div class="hvE-status">
+              <span class="flex items-center justify-center w-4 h-4 rounded bg-[#e8f6ef] text-[#2f9e6f] font-bold text-[9px]">€</span>
+              <span class="text-gray-600 font-semibold">SF-2026-0456</span>
+              <span class="ml-auto text-gray-400">Patvirtinta</span>
+            </div>
+          </div>
+
+          <!-- Apačia dešinė: Procesų automatizavimas (DI) -->
+          <div class="hvE-card hvE-card--d" style="bottom:3%; right:-4%;">
+            <div class="flex items-center gap-2.5">
+              <span class="hvE-chip" style="background:#f3e9f5; color:#8b3fa0;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.9 4.9L18 8.8l-4.1 1.9L12 15.6l-1.9-4.9L6 8.8l4.1-1.9L12 2z"/></svg>
+              </span>
+              <span class="hvE-title">Procesų automatizavimas</span>
+            </div>
+            <div class="hvE-status">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#3C7099]"></span>
+              <span class="text-gray-600 font-semibold">3 užduotys</span>
+              <span class="ml-auto text-gray-400">Automatizuota</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== D1: Šviesus informatyvus ===== -->
+      <section>
+        <div class="mb-5">
+          <h2 class="text-xl font-bold text-gray-900">D1 — Šviesus, informatyvus</h2>
+          <p class="text-sm text-gray-600">Kiekvienas modulis su pavadinimu, trumpu paaiškinimu ir mini būsena. Aiškiausia, ką sistema apima.</p>
+        </div>
+        <div class="hvD-stage">
+          <svg class="hvD-svg" viewBox="0 0 540 486" preserveAspectRatio="none" aria-hidden="true">
+            {links.map((l) => (
+              <>
+                <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={l.color} stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity="0.4"/>
+                <circle r="4.5" fill={l.color} class="hvD-flow" style={`color:${l.color}`}>
+                  <animateMotion dur="2.8s" begin={l.begin} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;0.5;1" path={`M${l.x1} ${l.y1} L${l.x2} ${l.y2}`}/>
+                </circle>
+                <circle r="3" fill={l.color} opacity="0.7">
+                  <animateMotion dur="2.8s" begin={`${parseFloat(l.begin) + 1.4}s`} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;0.5;1" path={`M${l.x1} ${l.y1} L${l.x2} ${l.y2}`}/>
+                </circle>
+              </>
+            ))}
+          </svg>
+
+          <div class="hvD-badge" style="top:21%; left:13%;" title="Dirbtinis intelektas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#C81E6A"><path d="M12 2l1.9 4.9L18 8.8l-4.1 1.9L12 15.6l-1.9-4.9L6 8.8l4.1-1.9L12 2z"/></svg>
+          </div>
+          <div class="hvD-badge hvD-badge--b" style="top:21%; right:13%;" title="Debesų technologijos">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3C7099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          </div>
+          <div class="hvD-badge hvD-badge--c" style="top:48%; left:6%;" title="Integracijos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3C7099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6 M15 2v6 M7 8h10v3a5 5 0 0 1-10 0z M12 16v6"/></svg>
+          </div>
+          <div class="hvD-badge hvD-badge--d" style="top:48%; right:6%;" title="Saugumas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f9e6f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z M9 12l2 2 4-4"/></svg>
+          </div>
+
+          <div class="hvD-core">
+            <svg width="58" height="58" viewBox="0 0 40 40" fill="none" aria-label="VECTICUM">
+              <path d="M6 22 L15 31" stroke="#3C7099" stroke-width="6.4" stroke-linecap="round"/>
+              <path d="M15 31 L31.5 7.5" stroke="#C81E6A" stroke-width="6.4" stroke-linecap="round"/>
+              <circle cx="33" cy="6" r="3.4" fill="#F0703A"/>
+            </svg>
+          </div>
+          <div class="hvD-corelabel">
+            <span class="block text-[12px] font-extrabold tracking-wide text-[#2d5577]">VECTICUM</span>
+            <span class="inline-block mt-1 text-[9.5px] font-bold text-white bg-[#3C7099] px-2 py-0.5 rounded-full">+ DI</span>
+          </div>
+
+          {modules.map((m) => (
+            <div class={`hvD-card hvD-card--${m.key}`} style={cardPos[m.key]}>
+              <div class="flex items-center gap-2.5">
+                <span class="hvD-ico" style={`background:${m.soft}; color:${m.color};`}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={m.icon}/></svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-[12.5px] font-bold text-gray-900 leading-tight">{m.title}</div>
+                  <div class="text-[10px] text-gray-500 leading-tight">{m.sub}</div>
+                </div>
+              </div>
+              <div class="mt-2.5 flex items-center gap-2 text-[10.5px]">
+                {m.key === "docs" && (<>
+                  <span class="flex items-center justify-center w-4 h-4 rounded-full bg-[#2f9e6f] text-white"><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span>
+                  <span class="text-gray-600 font-semibold">Sutartis.pdf</span>
+                  <span class="ml-auto text-gray-400">Pasirašyta</span>
+                </>)}
+                {m.key === "hr" && (<>
+                  <span class="flex -space-x-1.5">
+                    <span class="w-4 h-4 rounded-full bg-[#C81E6A] ring-2 ring-white"></span>
+                    <span class="w-4 h-4 rounded-full bg-[#3C7099] ring-2 ring-white"></span>
+                  </span>
+                  <span class="text-gray-600 font-semibold">Atostogų prašymas</span>
+                  <span class="ml-auto text-gray-400">Patvirtinta</span>
+                </>)}
+                {m.key === "invoice" && (<>
+                  <span class="flex items-center justify-center w-4 h-4 rounded bg-[#e8f6ef] text-[#2f9e6f] font-bold text-[9px]">€</span>
+                  <span class="text-gray-600 font-semibold">SF-2026-0456</span>
+                  <span class="ml-auto text-gray-400">Patvirtinta</span>
+                </>)}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ===== D2: Premium (brand mėlyna) ===== -->
+      <section>
+        <div class="mb-5">
+          <h2 class="text-xl font-bold text-gray-900">D2 — Premium (tamsesnė brand mėlyna)</h2>
+          <p class="text-sm text-gray-600">Ta pati kompozicija ir informacija, bet soti brand-mėlyna aplinka ir ryškesnės, švytinčios duomenų srautų jungtys.</p>
+        </div>
+        <div class="hvD-stage hvD-stage--premium">
+          <svg class="hvD-svg" viewBox="0 0 540 486" preserveAspectRatio="none" aria-hidden="true">
+            {links.map((l) => (
+              <>
+                <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="#ffffff" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity="0.22"/>
+                <circle r="5" fill={l.color} class="hvD-flow" style={`color:${l.color}`}>
+                  <animateMotion dur="2.6s" begin={l.begin} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;0.5;1" path={`M${l.x1} ${l.y1} L${l.x2} ${l.y2}`}/>
+                </circle>
+                <circle r="3" fill="#ffffff" opacity="0.8">
+                  <animateMotion dur="2.6s" begin={`${parseFloat(l.begin) + 1.3}s`} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;0.5;1" path={`M${l.x1} ${l.y1} L${l.x2} ${l.y2}`}/>
+                </circle>
+              </>
+            ))}
+          </svg>
+
+          <div class="hvD-badge" style="top:21%; left:13%;" title="Dirbtinis intelektas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#C81E6A"><path d="M12 2l1.9 4.9L18 8.8l-4.1 1.9L12 15.6l-1.9-4.9L6 8.8l4.1-1.9L12 2z"/></svg>
+          </div>
+          <div class="hvD-badge hvD-badge--b" style="top:21%; right:13%;" title="Debesų technologijos">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3C7099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>
+          </div>
+          <div class="hvD-badge hvD-badge--c" style="top:48%; left:6%;" title="Integracijos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3C7099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6 M15 2v6 M7 8h10v3a5 5 0 0 1-10 0z M12 16v6"/></svg>
+          </div>
+          <div class="hvD-badge hvD-badge--d" style="top:48%; right:6%;" title="Saugumas">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f9e6f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z M9 12l2 2 4-4"/></svg>
+          </div>
+
+          <div class="hvD-core">
+            <svg width="58" height="58" viewBox="0 0 40 40" fill="none" aria-label="VECTICUM">
+              <path d="M6 22 L15 31" stroke="#3C7099" stroke-width="6.4" stroke-linecap="round"/>
+              <path d="M15 31 L31.5 7.5" stroke="#C81E6A" stroke-width="6.4" stroke-linecap="round"/>
+              <circle cx="33" cy="6" r="3.4" fill="#F0703A"/>
+            </svg>
+          </div>
+          <div class="hvD-corelabel">
+            <span class="block text-[12px] font-extrabold tracking-wide text-white">VECTICUM</span>
+            <span class="inline-block mt-1 text-[9.5px] font-bold text-[#2d5577] bg-white px-2 py-0.5 rounded-full">+ DI</span>
+          </div>
+
+          {modules.map((m) => (
+            <div class={`hvD-card hvD-card--${m.key}`} style={cardPos[m.key]}>
+              <div class="flex items-center gap-2.5">
+                <span class="hvD-ico" style={`background:${m.soft}; color:${m.color};`}>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={m.icon}/></svg>
+                </span>
+                <div class="min-w-0">
+                  <div class="text-[12.5px] font-bold text-gray-900 leading-tight">{m.title}</div>
+                  <div class="text-[10px] text-gray-500 leading-tight">{m.sub}</div>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- ===== D3: Kompaktiškas (etiketės išorėje) ===== -->
+      <section>
+        <div class="mb-5">
+          <h2 class="text-xl font-bold text-gray-900">D3 — Kompaktiškas</h2>
+          <p class="text-sm text-gray-600">Mažesnės kortelės, pavadinimai po jomis (kaip jūsų pavyzdyje). Švaru, bet vis tiek aišku. Su ta pačia animacija.</p>
+        </div>
+        <div class="hvD-stage">
+          <svg class="hvD-svg" viewBox="0 0 540 486" preserveAspectRatio="none" aria-hidden="true">
+            {links.map((l) => (
+              <>
+                <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={l.color} stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round" opacity="0.4"/>
+                <circle r="4.5" fill={l.color} class="hvD-flow" style={`color:${l.color}`}>
+                  <animateMotion dur="3s" begin={l.begin} repeatCount="indefinite" calcMode="linear" keyPoints="0;1;0" keyTimes="0;0.5;1" path={`M${l.x1} ${l.y1} L${l.x2} ${l.y2}`}/>
+                </circle>
+              </>
+            ))}
+          </svg>
+
+          <div class="hvD-badge" style="top:22%; left:14%;"><svg width="18" height="18" viewBox="0 0 24 24" fill="#C81E6A"><path d="M12 2l1.9 4.9L18 8.8l-4.1 1.9L12 15.6l-1.9-4.9L6 8.8l4.1-1.9L12 2z"/></svg></div>
+          <div class="hvD-badge hvD-badge--b" style="top:22%; right:14%;"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#3C7099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div>
+          <div class="hvD-badge hvD-badge--c" style="top:49%; left:7%;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3C7099" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6 M15 2v6 M7 8h10v3a5 5 0 0 1-10 0z M12 16v6"/></svg></div>
+          <div class="hvD-badge hvD-badge--d" style="top:49%; right:7%;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2f9e6f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z M9 12l2 2 4-4"/></svg></div>
+
+          <div class="hvD-core">
+            <svg width="54" height="54" viewBox="0 0 40 40" fill="none" aria-label="VECTICUM">
+              <path d="M6 22 L15 31" stroke="#3C7099" stroke-width="6.4" stroke-linecap="round"/>
+              <path d="M15 31 L31.5 7.5" stroke="#C81E6A" stroke-width="6.4" stroke-linecap="round"/>
+              <circle cx="33" cy="6" r="3.4" fill="#F0703A"/>
+            </svg>
+          </div>
+
+          {modules.map((m) => (
+            <>
+              <div class={`hvD-card hvD-card--${m.key}`} style={cardPos[m.key] + "width:150px;"}>
+                <div class="flex items-center gap-2">
+                  <span class="hvD-ico" style={`width:26px;height:26px;background:${m.soft}; color:${m.color};`}>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d={m.icon}/></svg>
+                  </span>
+                  <span class="text-[12px] font-bold text-gray-900 leading-tight">{m.title.replace(" valdymas", "")}</span>
+                </div>
+              </div>
+              <span class="hvD-label" style={labelPos[m.key] + `color:${m.color};`}>{m.title}</span>
+            </>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <footer class="mt-20 rounded-2xl bg-gray-50 border border-gray-200 p-8 text-center">
+      <p class="text-gray-700">Pasirinkite D opciją (D1 / D2 / D3) — integruosiu į tikrą <code>Hero.astro</code> su pilnu responsyvumu ir animacija.</p>
+    </footer>
+  </div>
+</MainLayout>
