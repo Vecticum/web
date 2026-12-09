@@ -9,6 +9,7 @@ const ROOT = process.cwd();
 const OUTPUT = path.join(ROOT, 'server', 'knowledgeBase.generated.json');
 const SOURCES = [path.join(ROOT, 'src', 'content'), path.join(ROOT, 'src', 'pages')];
 const SITE_BASE = 'https://vecticum.lt';
+const DRAFT_SLUGS = new Set(['pages/imoniu-grupems']);
 
 function readFileSafe(p) {
   try { return fs.readFileSync(p, 'utf-8'); } catch { return ''; }
@@ -126,7 +127,9 @@ function buildEntry(filePath) {
 
 function main() {
   const files = SOURCES.flatMap((d) => walk(d));
-  const entries = files.map(buildEntry).filter((e) => e.content && e.content.length > 0);
+  const entries = files.map(buildEntry).filter((e) =>
+    e.content && e.content.length > 0 && !DRAFT_SLUGS.has(e.id)
+  );
   // De-duplicate by id
   const map = new Map();
   for (const e of entries) map.set(e.id, e);

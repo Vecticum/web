@@ -1,0 +1,200 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import ContactForm from "../components/home/ContactForm.astro";
+
+const solutions = [
+  {
+    number: "01",
+    title: "Personalo valdymas",
+    description: "Mažiau pasikartojančio darbo valdant darbuotojų informaciją susijusiose įmonėse. Aktualūs duomenys gali būti perduodami ir sinchronizuojami tarp susijusių kortelių.",
+    href: "/darbuotoju-duomenu-bazes-valdymas",
+    link: "Darbuotojų duomenų valdymas",
+  },
+  {
+    number: "02",
+    title: "Dokumentų valdymas",
+    description: "Sutartys, vidaus dokumentai ir jų derinimas skaitmeninėje aplinkoje padeda palaikyti aiškią darbo tvarką visoje organizacijoje.",
+    href: "/dokumentu-valdymas",
+    link: "Dokumentų valdymas",
+  },
+  {
+    number: "03",
+    title: "Pirkimai ir sąskaitos",
+    description: "Bendri procesų standartai padeda suderinti pirkimų ir gaunamų sąskaitų valdymą skirtingose grupės įmonėse.",
+    href: "/pirkimu-valdymas",
+    link: "Pirkimų valdymas",
+  },
+];
+---
+
+<MainLayout
+  title="Sprendimai įmonių grupėms | VECTICUM"
+  description="VECTICUM sprendimai įmonių grupėms: suderinti personalo, dokumentų, pirkimų ir sąskaitų procesai skirtingose grupės įmonėse."
+  noIndex={true}
+>
+  <section class="group-hero">
+    <div class="group-hero__inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="hero-eyebrow">VECTICUM ĮMONIŲ GRUPĖMS</p>
+      <h1>VECTICUM įmonių grupėms</h1>
+      <p class="hero-lead">Viena platforma padeda suderinti kelių įmonių procesus, lengviau valdyti užduotis ir sumažinti pasikartojantį darbą.</p>
+      <div class="hero-actions">
+        <a class="hero-primary" href="#susisiekime">Užsisakyti demonstraciją <span aria-hidden="true">&rarr;</span></a>
+        <a class="hero-secondary" href="#sprendimai">Peržiūrėti sprendimus <span aria-hidden="true">&darr;</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro-band">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 intro-grid">
+      <p class="section-label">ĮMONIŲ GRUPIŲ VALDYMAS</p>
+      <div>
+        <h2>Skirtingos įmonės, suderinti procesai</h2>
+        <p>VECTICUM padeda suderinti bendrus grupės procesus ir kartu atsižvelgti į atskirų įmonių poreikius. Kartu parinksime jūsų struktūrai ir darbo tvarkai tinkamą sprendimą.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="group-work">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">KASDIENIS DARBAS</p>
+          <h2>Grupės mastu, atsižvelgiant į kiekvieną įmonę</h2>
+        </div>
+        <p>Sprendimo galimybės parenkamos pagal jūsų grupės struktūrą ir poreikius.</p>
+      </div>
+      <div class="work-grid">
+        <div>
+          <i class="fa-solid fa-building" aria-hidden="true"></i>
+          <h3>Atskiros įmonės</h3>
+          <p>Kiekvienos įmonės duomenys ir procesai gali būti valdomi atsižvelgiant į jos struktūrą bei atsakomybes.</p>
+        </div>
+        <div>
+          <i class="fa-solid fa-list-check" aria-hidden="true"></i>
+          <h3>Bendras užduočių matomumas</h3>
+          <p>Pasirinkus atitinkamą sprendimą, darbuotojai gali matyti jiems priskirtas skirtingų įmonių užduotis vienoje vietoje.</p>
+        </div>
+        <div>
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          <h3>Prieiga pagal atsakomybes</h3>
+          <p>Naudotojų prieigos ir teisės nustatomos pagal jų vaidmenį bei darbo poreikius.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sprendimai" class="solutions-section">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="section-heading">
+        <div>
+          <p class="section-label">SPRENDIMAI GRUPEI</p>
+          <h2>Procesai, kurie veikia kartu</h2>
+        </div>
+        <p>Pasirinkite jūsų įmonių grupei aktualius sprendimus ir kurkite nuoseklesnį darbą.</p>
+      </div>
+      <div class="solutions-grid">
+        {solutions.map((solution) => (
+          <article class="solution-item">
+            <span class="solution-number">{solution.number}</span>
+            <h3>{solution.title}</h3>
+            <p>{solution.description}</p>
+            <a href={solution.href}>{solution.link} <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        ))}
+      </div>
+      <a class="all-solutions" href="/sprendimai">Visi VECTICUM sprendimai <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </section>
+
+  <section class="benefits-band">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 benefits-grid">
+      <div>
+        <p class="section-label">SPRENDIMAS PAGAL JŪSŲ POREIKIUS</p>
+        <h2>Tiek centralizavimo, kiek reikia jūsų grupei</h2>
+        <p class="benefits-lead">Skirtingoms grupėms reikia skirtingų sprendimų. Įvertiname jūsų struktūrą ir padedame pasirinkti tinkamą bendrų ir atskirų procesų derinį.</p>
+      </div>
+      <div class="benefits-list">
+        <div><h3>Bendri procesai</h3><p>Kur naudinga, grupės įmonės gali dirbti pagal suderintą tvarką.</p></div>
+        <div><h3>Įmonių savarankiškumas</h3><p>Konkrečiai įmonei svarbūs procesai gali likti valdomi atskirai.</p></div>
+        <div><h3>Pasirengimas augti</h3><p>Sprendimų derinys parenkamas pagal dabartinius poreikius ir grupės planus.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="susisiekime" class="contact-wrap">
+    <ContactForm
+      formSource="Įmonių grupių puslapis"
+      heading="Atraskite VECTICUM savo įmonių grupei"
+      subheading="Papasakokite apie savo grupės poreikius ir susitarkime dėl sistemos demonstracijos."
+    />
+  </div>
+</MainLayout>
+
+<style>
+  .group-hero {
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    color: #172f3d;
+    background: linear-gradient(90deg, rgba(255, 255, 255, .99) 0%, rgba(255, 255, 255, .94) 38%, rgba(255, 255, 255, .08) 100%), url('/industries/finansai.png') center / cover;
+  }
+  .group-hero__inner { width: 100%; padding-top: 5rem; padding-bottom: 5rem; }
+  .hero-eyebrow, .section-label { font-size: .75rem; font-weight: 700; letter-spacing: 0; }
+  .hero-eyebrow { color: #a21b59; margin-bottom: 1.5rem; }
+  .group-hero h1 { max-width: 760px; font-size: 4rem; line-height: 1.08; font-weight: 700; }
+  .hero-lead { max-width: 580px; margin-top: 1.5rem; font-size: 1.25rem; line-height: 1.65; color: #3f5865; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+  .hero-actions a { display: inline-flex; align-items: center; gap: .75rem; padding: .9rem 1.4rem; font-weight: 700; border-radius: 9999px; }
+  .hero-primary { background: #c81e6a; color: white; }
+  .hero-primary:hover { background: #a51856; }
+  .hero-secondary { border: 1px solid #3c7099; color: #285d82; background: rgba(255,255,255,.8); }
+  .hero-secondary:hover { background: white; }
+  .intro-band { background: #3c7099; padding: 5rem 0; }
+  .intro-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; }
+  .section-label { color: #a21b59; margin-bottom: 1.25rem; }
+  h2 { font-size: 2.5rem; line-height: 1.18; font-weight: 700; color: #172f3d; }
+  .intro-band .section-label { color: #fff; }
+  .intro-band h2 { color: #fff; }
+  .intro-grid p:not(.section-label) { margin-top: 1.25rem; max-width: 760px; font-size: 1.125rem; line-height: 1.75; color: #fff; }
+  .group-work { padding: 6rem 0; background: #f2f8fc; }
+  .work-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
+  .work-grid > div { border-top: 2px solid #96c8e3; padding-top: 1.5rem; }
+  .work-grid i { color: #c81e6a; font-size: 1.4rem; }
+  .work-grid h3 { margin-top: 1.25rem; font-size: 1.25rem; font-weight: 700; color: #172f3d; }
+  .work-grid p { margin-top: .75rem; color: #52636a; line-height: 1.7; }
+  .solutions-section { padding: 6rem 0; background: white; }
+  .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
+  .section-heading > p { max-width: 340px; color: #5a6970; line-height: 1.6; }
+  .solutions-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid #c9dfe9; border-bottom: 1px solid #c9dfe9; }
+  .solution-item { display: flex; flex-direction: column; padding: 2rem 1.5rem 2rem 0; }
+  .solution-item + .solution-item { border-left: 1px solid #d6e0e3; padding-left: 1.5rem; }
+  .solution-number { color: #b42666; font-size: .875rem; font-weight: 700; }
+  .solution-item h3 { margin-top: 2.5rem; font-size: 1.375rem; font-weight: 700; color: #172f3d; }
+  .solution-item p { margin: 1rem 0 2rem; color: #52636a; line-height: 1.7; flex: 1; }
+  .solution-item a, .all-solutions { font-weight: 700; color: #236388; }
+  .solution-item a:hover, .all-solutions:hover { text-decoration: underline; }
+  .all-solutions { display: inline-block; margin-top: 2rem; }
+  .benefits-band { background: #fff1f7; padding: 6rem 0; }
+  .benefits-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; }
+  .benefits-lead { max-width: 460px; margin-top: 1.5rem; line-height: 1.7; color: #52636a; }
+  .benefits-list > div { border-top: 1px solid #e7bdcf; padding: 1.25rem 0; }
+  .benefits-list h3 { font-size: 1.25rem; font-weight: 700; color: #172f3d; }
+  .benefits-list p { margin-top: .5rem; color: #52636a; line-height: 1.65; }
+  .contact-wrap { padding-bottom: 2rem; }
+  @media (max-width: 767px) {
+    .group-hero { min-height: 500px; background-position: 66% center; background-image: linear-gradient(90deg, rgba(255,255,255,.98) 0%, rgba(255,255,255,.91) 70%, rgba(255,255,255,.72) 100%), url('/industries/finansai.png'); }
+    .group-hero h1 { font-size: 2.75rem; }
+    .hero-lead { font-size: 1.125rem; }
+    .intro-band, .group-work, .solutions-section, .benefits-band { padding: 4rem 0; }
+    .intro-grid, .benefits-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    h2 { font-size: 2rem; }
+    .section-heading { display: block; }
+    .section-heading > p { margin-top: 1rem; }
+    .work-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .solutions-grid { grid-template-columns: 1fr; }
+    .solution-item, .solution-item + .solution-item { padding: 1.5rem 0; border-left: 0; }
+    .solution-item + .solution-item { border-top: 1px solid #d6e0e3; }
+    .solution-item h3 { margin-top: 1rem; }
+    .solution-item p { margin-bottom: 1rem; }
+  }
+</style>

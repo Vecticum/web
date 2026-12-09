@@ -15,7 +15,8 @@ export default defineConfig({
     sitemap({
       filter: (page) =>
         !new URL(page).pathname.startsWith("/admin/") &&
-        !new URL(page).pathname.startsWith("/vidaus-norminiu-dokumentu-vebinaras"),
+        !new URL(page).pathname.startsWith("/vidaus-norminiu-dokumentu-vebinaras") &&
+        !new URL(page).pathname.startsWith("/imoniu-grupems"),
     }),
     tailwind(),
     alpinejs(),
