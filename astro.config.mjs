@@ -16,7 +16,9 @@ export default defineConfig({
       filter: (page) =>
         !new URL(page).pathname.startsWith("/admin/") &&
         !new URL(page).pathname.startsWith("/vidaus-norminiu-dokumentu-vebinaras") &&
-        !new URL(page).pathname.startsWith("/imoniu-grupems"),
+        !new URL(page).pathname.endsWith("-hr-core-forma") &&
+        !new URL(page).pathname.startsWith("/sistemos-atnaujinimai") &&
+        !new URL(page).pathname.startsWith("/versijos"),
     }),
     tailwind(),
     alpinejs(),

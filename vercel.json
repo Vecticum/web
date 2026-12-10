@@ -12,6 +12,16 @@
   ],
   "redirects": [
     {
+      "source": "/versijos",
+      "destination": "/sistemos-atnaujinimai",
+      "permanent": true
+    },
+    {
+      "source": "/versijos/:slug",
+      "destination": "/sistemos-atnaujinimai/:slug",
+      "permanent": true
+    },
+    {
       "source": "/naujienos/dienpinigiu-skaiciuokle",
       "destination": "/dienpinigiu-skaiciuokle",
       "permanent": true

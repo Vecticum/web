@@ -20,6 +20,15 @@ const { title, description, image = "/media/og-default.webp", canonical, schema,
 
 <!-- Global Metadata -->
 <meta charset="utf-8" />
+<!-- Google Consent Mode v2 default: must run before GTM and gtag.js -->
+<script is:inline>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',
+    ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',
+    personalization_storage:'denied',security_storage:'granted',wait_for_update:2000});
+  gtag('set','url_passthrough',true);
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -58,10 +67,6 @@ const { title, description, image = "/media/og-default.webp", canonical, schema,
 <!-- Google Ads gtag -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=AW-556627524"></script>
 <script is:inline>
-  window.dataLayer = window.dataLayer || [];
-  function gtag() {
-    window.dataLayer.push(arguments);
-  }
   gtag('js', new Date());
   gtag('config', 'AW-556627524');
 </script>
@@ -75,12 +80,6 @@ const { title, description, image = "/media/og-default.webp", canonical, schema,
   gtag('config', 'G-7Q1V1LNGEG');
 </script>
 -->
-
-<!-- Meta Pixel Code (loaded via deferred marketing loader below) -->
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1182845313669998&ev=PageView&noscript=1"
-/></noscript>
-<!-- End Meta Pixel Code -->
 
 <!-- Font preloads -->
 <link
@@ -127,11 +126,16 @@ src="https://www.facebook.com/tr?id=1182845313669998&ev=PageView&noscript=1"
 <meta property="twitter:description" content={description} />
 <meta property="twitter:image" content={new URL(image, Astro.url)} />
 
+<!-- Meta Pixel Code (loaded via deferred marketing loader below) -->
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1182845313669998&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
 <!-- Deferred Marketing / Tracking Scripts -->
-<!-- Loads Omnisend, Meta Pixel, Microsoft Clarity, Dealfront & Fastbase only after
-     the page is idle or on the first user interaction, so they don't block first paint.
-     Tracking still fires on every visit (idle fallback), just a few seconds later. -->
-<script is:inline define:vars={{ brandId: OMNISEND_BRAND_ID }}>
+<!-- Loads Meta Pixel, Microsoft Clarity, Dealfront & Fastbase only after
+     the page is idle or on the first user interaction, so they don't block first paint. -->
+<script is:inline>
   (function () {
     var loaded = false;
     var events = ["scroll", "mousemove", "touchstart", "click", "keydown"];
@@ -142,12 +146,6 @@ src="https://www.facebook.com/tr?id=1182845313669998&ev=PageView&noscript=1"
       events.forEach(function (ev) {
         window.removeEventListener(ev, loadMarketing);
       });
-
-      // Omnisend
-      window.omnisend = window.omnisend || [];
-      omnisend.push(["brandID", brandId]);
-      omnisend.push(["track", "$pageViewed"]);
-      !function(){var e=document.createElement("script");e.type="text/javascript",e.async=!0,e.src="https://omnisnippet1.com/inshop/launcher-v2.js";var t=document.getElementsByTagName("script")[0];t.parentNode.insertBefore(e,t)}();
 
       // Meta Pixel
       !function(f,b,e,v,n,t,s)
@@ -192,6 +190,32 @@ src="https://www.facebook.com/tr?id=1182845313669998&ev=PageView&noscript=1"
   })();
 </script>
 <!-- End Deferred Marketing / Tracking Scripts -->
+
+<!-- Omnisend: newsletter popup + page-view tracking for everyone -->
+<script is:inline set:html={`
+  (function () {
+    var loaded = false;
+    function loadOmnisend() {
+      if (loaded) return;
+      loaded = true;
+      window.omnisend = window.omnisend || [];
+      omnisend.push(["brandID", ${JSON.stringify(OMNISEND_BRAND_ID)}]);
+      omnisend.push(["track", "$pageViewed"]);
+      var e = document.createElement("script");
+      e.async = true;
+      e.src = "https://omnisnippet1.com/inshop/launcher-v2.js";
+      var t = document.getElementsByTagName("script")[0];
+      t.parentNode.insertBefore(e, t);
+    }
+    // Newsletter popup must not cover the cookie banner: wait for a consent choice or 10 s
+    if (/cookieyes-consent=[^;]*action:yes/.test(document.cookie)) {
+      loadOmnisend();
+    } else {
+      document.addEventListener("cookieyes_consent_update", loadOmnisend, { once: true });
+      setTimeout(loadOmnisend, 10000);
+    }
+  })();
+`} />
 
 <!-- Schema.org Structured Data -->
 {schema && (
