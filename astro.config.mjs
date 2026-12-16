@@ -18,7 +18,8 @@ export default defineConfig({
         !new URL(page).pathname.startsWith("/vidaus-norminiu-dokumentu-vebinaras") &&
         !new URL(page).pathname.endsWith("-hr-core-forma") &&
         !new URL(page).pathname.startsWith("/sistemos-atnaujinimai") &&
-        !new URL(page).pathname.startsWith("/versijos"),
+        !new URL(page).pathname.startsWith("/versijos") &&
+        !new URL(page).pathname.startsWith("/kaledine-dovana"),
     }),
     tailwind(),
     alpinejs(),

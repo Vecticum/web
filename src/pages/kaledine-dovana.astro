@@ -1,0 +1,287 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+
+const seoTitle = "Kalėdinė dovana klientams – 200 € | VECTICUM";
+const seoDescription =
+  "VECTICUM kalėdinė dovana esamiems klientams: 200 € papildomiems sistemos vystymo ir individualiems darbams.";
+---
+
+<MainLayout title={seoTitle} description={seoDescription} noIndex={true}>
+  <!-- Hero -->
+  <section class="relative overflow-hidden bg-[#3C7099] px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
+    <div class="xmas-dots pointer-events-none absolute inset-0 opacity-40" aria-hidden="true"></div>
+    <div class="relative z-10 mx-auto max-w-3xl text-center">
+      <p class="text-xl tracking-[0.5em] text-[#F2C879]" aria-hidden="true">✦ ❄ ✧ ❄ ✦</p>
+      <h1 class="mt-6 text-3xl font-bold leading-tight text-white sm:text-5xl">
+        Jaukių švenčių ir <span class="text-[#F2C879]">gražių naujų pradžių!</span>
+      </h1>
+      <p class="mt-5 text-lg text-white/90">Su artėjančiomis šv. Kalėdomis ir Naujaisiais metais!</p>
+    </div>
+  </section>
+
+  <!-- Gift + form -->
+  <section class="bg-gradient-to-b from-[#f4f7fa] to-white px-4 py-14 sm:px-6 lg:px-8">
+    <div class="mx-auto grid max-w-5xl gap-8 lg:grid-cols-2 lg:items-start">
+      <div class="rounded-2xl border border-[#dbe7f0] bg-[#F2F8FC] p-8 text-center shadow-sm">
+        <p class="text-[#C9A14A]" aria-hidden="true">✦ ✧ ✦</p>
+        <p class="mt-3 text-xs font-bold uppercase tracking-widest text-[#3C7099]">Mūsų kalėdinė dovana jums</p>
+        <p class="mt-3 text-6xl font-extrabold text-[#C81E6A]">200 €</p>
+        <h2 class="mt-3 text-xl font-bold text-gray-900">Jūsų VECTICUM sistemos tobulinimui</h2>
+        <p class="mt-4 text-gray-600">
+          Naujaisiais metais skirkite daugiau dėmesio idėjoms, kurias seniai norėjote įgyvendinti. Dovanojame 200 € papildomiems VECTICUM darbams ar sistemos vystymui.
+        </p>
+        <ul class="mt-6 space-y-2 text-left text-sm text-gray-700">
+          <li class="flex gap-2"><span class="text-[#C81E6A]">✓</span>Užsakymams nuo 2027 m. sausio 1 d. iki kovo 31 d. imtinai</li>
+          <li class="flex gap-2"><span class="text-[#C81E6A]">✓</span>Užsakymams nuo 500 €</li>
+        </ul>
+        <a href="#salygos" class="mt-6 inline-block text-sm font-semibold text-[#3C7099] underline hover:text-[#2d5573]">Dovanos naudojimo sąlygos</a>
+      </div>
+
+      <div class="rounded-2xl border border-gray-100 bg-white p-8 shadow-lg">
+        <h2 class="text-2xl font-bold text-gray-900">Registracija dovanai</h2>
+        <p class="mt-2 text-sm text-gray-600">Užpildykite formą ir mes susisieksime aptarti jūsų poreikių.</p>
+
+        <form id="xmas-gift-form" class="mt-6 space-y-4" novalidate>
+          <div style="position: absolute; left: -5000px;" aria-hidden="true">
+            <input type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div>
+            <label for="xmas-name" class="mb-1 block text-sm font-medium text-gray-700">Vardas, pavardė*</label>
+            <input id="xmas-name" name="name" type="text" required autocomplete="name" class="xmas-input" />
+          </div>
+          <div>
+            <label for="xmas-company" class="mb-1 block text-sm font-medium text-gray-700">Įmonės pavadinimas*</label>
+            <input id="xmas-company" name="company" type="text" required autocomplete="organization" class="xmas-input" />
+          </div>
+          <div>
+            <label for="xmas-email" class="mb-1 block text-sm font-medium text-gray-700">El. paštas*</label>
+            <input id="xmas-email" name="email" type="email" required autocomplete="email" class="xmas-input" />
+          </div>
+          <div>
+            <label for="xmas-phone" class="mb-1 block text-sm font-medium text-gray-700">Telefono numeris</label>
+            <input id="xmas-phone" name="phone" type="tel" autocomplete="tel" class="xmas-input" />
+          </div>
+          <div>
+            <label for="xmas-message" class="mb-1 block text-sm font-medium text-gray-700">Kokius sistemos patobulinimus ar darbus norėtumėte užsakyti?</label>
+            <textarea id="xmas-message" name="message" rows="3" class="xmas-input" placeholder="Jei įmanoma, trumpai aprašykite"></textarea>
+          </div>
+          <label class="flex items-start gap-2 text-sm text-gray-600">
+            <input id="xmas-terms" type="checkbox" required class="mt-1 h-4 w-4 accent-[#C81E6A]" />
+            <span>Susipažinau su <a href="#salygos" class="font-semibold text-[#3C7099] underline">dovanos naudojimo sąlygomis</a>*</span>
+          </label>
+
+          <p id="xmas-error" class="hidden text-sm text-red-600">Užpildykite visus privalomus laukus ir pažymėkite sutikimą su sąlygomis.</p>
+
+          <button id="xmas-submit" type="submit" class="w-full rounded-full bg-[#C81E6A] px-6 py-3 font-semibold text-white shadow-md transition hover:bg-[#a51856] disabled:opacity-60">
+            Gauti dovaną
+          </button>
+        </form>
+
+        <div id="xmas-message-box" class="mt-5 hidden rounded-xl px-4 py-3 text-sm" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms -->
+  <section id="salygos" class="scroll-mt-24 px-4 pb-20 sm:px-6 lg:px-8">
+    <div class="prose prose-sm sm:prose-base mx-auto max-w-5xl rounded-2xl border border-gray-100 bg-white p-6 shadow-sm sm:p-10">
+      <h2>VECTICUM kalėdinės dovanos naudojimo sąlygos</h2>
+
+      <h3>1. Bendrosios nuostatos</h3>
+      <p>1.1. VECTICUM kalėdinė dovana (toliau – Dovana) – tai UAB „Vecticum“ (toliau – VECTICUM) esamiems klientams suteikiama <strong>200 Eur vertės nuolaida</strong> papildomiems VECTICUM sistemos vystymo ir individualiems darbams.</p>
+      <p>1.2. Dovana skiriama kaip padėka klientams už bendradarbiavimą ir pasitikėjimą.</p>
+      <p>1.3. Dovana nėra piniginė išmoka ar išankstinio apmokėjimo priemonė. Ji suteikia teisę sumažinti tinkamo užsakymo kainą šiose sąlygose nustatyta tvarka.</p>
+
+      <h3>2. Kas gali pasinaudoti Dovana?</h3>
+      <p>2.1. Dovana gali pasinaudoti esami VECTICUM klientai, turintys galiojančius sutartinius santykius su VECTICUM 2026 m. gruodžio 31 d.</p>
+      <p>2.2. Vienam klientui Dovana gali būti pritaikyta <strong>vieną kartą</strong> per visą pasiūlymo galiojimo laikotarpį.</p>
+      <p>2.3. Jei klientas priklauso įmonių grupei, Dovana skiriama <strong>kiekvienai juridinei įmonei atskirai</strong>, jeigu ji savarankiškai atitinka šiose sąlygose nustatytus reikalavimus.</p>
+      <p>2.4. Dovana negali būti perduodama kitai įmonei, įskaitant kitus tos pačios įmonių grupės juridinius asmenis, ar tretiesiems asmenims.</p>
+
+      <h3>3. Dovanos vertė ir taikymas</h3>
+      <p>3.1. Dovanos vertė – <strong>200 Eur su PVM</strong>.</p>
+      <p>3.2. Dovana taikoma papildomų sistemos vystymo ar individualių darbų užsakymams, kurių bendra vertė iki nuolaidos pritaikymo yra <strong>ne mažesnė kaip 500 Eur su PVM</strong>.</p>
+      <p>3.3. Dovanos vertė išskaičiuojama iš tinkamo užsakymo bendros kainos. Likusią užsakymo sumą klientas apmoka pagal suderintas atsiskaitymo sąlygas.</p>
+      <p>3.4. Dovana gali būti panaudota tik vienam užsakymui. Jos negalima išskaidyti keliems atskiriems užsakymams, o nepanaudota vertės dalis nėra perkeliama į kitus užsakymus.</p>
+      <p>3.5. Dovana negali būti iškeičiama į pinigus, pervedama į kliento banko sąskaitą ar panaudojama ankstesniems įsiskolinimams padengti.</p>
+
+      <h3>4. Galiojimo laikotarpis</h3>
+      <p>4.1. Dovanos galiojimo laikotarpis – <strong>nuo 2027 m. sausio 1 d. iki 2027 m. kovo 31 d. imtinai</strong>.</p>
+      <p>4.2. Norėdamas pasinaudoti Dovana, klientas turi pateikti užklausą per VECTICUM registracijos formą iki <strong>2027 m. kovo 31 d. imtinai</strong>.</p>
+      <p>4.3. Užklausą pateikus nustatytu laikotarpiu, darbų apimtis, kaina, įgyvendinimo terminai ir galutinis užsakymo patvirtinimas gali būti suderinti pasibaigus Dovanos galiojimo laikotarpiui.</p>
+      <p>4.4. Dovana taikoma tik naujiems papildomiems darbams, dėl kurių klientas kreipiasi pasiūlymo galiojimo laikotarpiu. Ji netaikoma darbams, kurie jau buvo užsakyti ar suderinti iki 2027 m. sausio 1 d.</p>
+      <p>4.5. Laiku pateikta užklausa išsaugo galimybę pasinaudoti Dovana, tačiau nuolaida pritaikoma tik šalims suderinus užsakymą, atitinkantį visas šiose sąlygose nustatytas sąlygas.</p>
+
+      <h3>5. Kokioms paslaugoms taikoma Dovana?</h3>
+      <p>5.1. Dovana taikoma papildomiems VECTICUM sistemos vystymo ir individualiems darbams, įskaitant:</p>
+      <ul>
+        <li>naujų sistemos funkcionalumų kūrimą;</li>
+        <li>esamų funkcionalumų tobulinimą ar pritaikymą individualiems kliento poreikiams;</li>
+        <li>individualių darbo procesų automatizavimo sprendimų kūrimą;</li>
+        <li>naujų integracijų su kitomis sistemomis kūrimą ar esamų plėtrą;</li>
+        <li>kitus individualius VECTICUM sistemos vystymo darbus, dėl kurių šalys susitaria.</li>
+      </ul>
+      <p>5.2. Dovana netaikoma:</p>
+      <ul>
+        <li>periodiniams sistemos prenumeratos ar licencijavimo mokesčiams;</li>
+        <li>įprastoms sistemos priežiūros ir palaikymo paslaugoms;</li>
+        <li>standartinėms konsultacijoms ir naudotojų mokymams, nesusijusiems su individualiais vystymo darbais;</li>
+        <li>anksčiau užsakytoms ar jau suteiktoms paslaugoms;</li>
+        <li>kitoms paslaugoms, kurios nėra priskiriamos sistemos vystymo ar individualiems darbams.</li>
+      </ul>
+      <p>5.3. Konkrečių darbų tinkamumą Dovanai, jų apimtį, kainą ir įgyvendinimo galimybes VECTICUM įvertina individualiai.</p>
+
+      <h3>6. Kaip pasinaudoti Dovana?</h3>
+      <p>6.1. Klientas turi užpildyti specialią VECTICUM registracijos formą, skirtą kalėdinės Dovanos pasiūlymui.</p>
+      <p>6.2. Registracijos formoje klientas pateikia kontaktinius duomenis ir, jei įmanoma, trumpai aprašo pageidaujamus sistemos patobulinimus ar individualius darbus.</p>
+      <p>6.3. Gavę užklausą, VECTICUM atstovai susisiekia su klientu, aptaria poreikius ir įvertina galimą darbų apimtį bei kainą.</p>
+      <p>6.4. Jeigu užsakymas atitinka šiose sąlygose nustatytus reikalavimus, jam pritaikoma 200 Eur vertės Dovana.</p>
+      <p>6.5. Nuolaida nurodoma komerciniame pasiūlyme, užsakymo dokumentuose arba sąskaitoje faktūroje, atsižvelgiant į pasirinktą atsiskaitymo tvarką.</p>
+      <p>6.6. Registracijos formos užpildymas savaime nereiškia darbų užsakymo ar VECTICUM įsipareigojimo atlikti konkrečius darbus. Užsakymas laikomas patvirtintu šalims suderinus darbų apimtį, kainą ir kitas esmines sąlygas.</p>
+
+      <h3>7. Papildomos sąlygos ir apribojimai</h3>
+      <p>7.1. <strong>Dovana negali būti derinama su kitomis nuolaidomis, akcijomis ar specialiais pasiūlymais tam pačiam užsakymui.</strong></p>
+      <p>7.2. Jei klientas atšaukia užsakymą iki darbų pradžios ir Dovana dar nebuvo faktiškai panaudota, ji gali būti pritaikyta kitam tinkamam užsakymui, jeigu užklausa dėl jo pateikiama iki 2027 m. kovo 31 d. imtinai.</p>
+      <p>7.3. Jei užsakymo apimtis sumažinama ir galutinė jo vertė tampa mažesnė nei 500 Eur su PVM, Dovana nebetaikoma.</p>
+      <p>7.4. Jei užsakymas atšaukiamas jau pradėjus vykdyti darbus, atsiskaitymo ir Dovanos pritaikymo klausimai sprendžiami pagal konkretaus užsakymo sąlygas bei taikytinus teisės aktus.</p>
+      <p>7.5. VECTICUM turi teisę netaikyti Dovanos, jei užsakymas neatitinka šių sąlygų, pageidaujami darbai techniškai negali būti įgyvendinti arba šalys nesusitaria dėl jų atlikimo sąlygų.</p>
+      <p>7.6. Dovanos panaudojimas nekeičia kitų tarp kliento ir VECTICUM galiojančių sutartinių įsipareigojimų, išskyrus konkrečiam užsakymui aiškiai sutartą kainos sumažinimą.</p>
+
+      <h3>8. Baigiamosios nuostatos</h3>
+      <p>8.1. VECTICUM gali patikslinti šias sąlygas. Pakeitimai netaikomi atgaline data klientų jau patvirtintiems užsakymams ir negali panaikinti tinkamai bei laiku pateikus užklausą įgytos teisės įvertinti galimybę pasinaudoti Dovana pagal užklausos pateikimo metu galiojusias sąlygas.</p>
+      <p>8.2. Visi su Dovanos naudojimu susiję klausimai sprendžiami klientui kreipiantis į VECTICUM.</p>
+      <p>8.3. Kilus neatitikimų tarp šių sąlygų ir individualiai suderinto rašytinio pasiūlymo, konkrečiam užsakymui taikomos šalių raštu suderintos sąlygos, kiek jos neprieštarauja taikytiniems teisės aktams.</p>
+
+      <h3>9. Kontaktinė informacija</h3>
+      <p>
+        <strong>UAB „Vecticum“</strong><br />
+        El. paštas: <a href="mailto:info@vecticum.com">info@vecticum.com</a><br />
+        Interneto svetainė: <a href="https://vecticum.lt">https://vecticum.lt/</a>
+      </p>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      const form = document.getElementById('xmas-gift-form');
+      if (!form) return;
+
+      const submitButton = document.getElementById('xmas-submit');
+      const errorText = document.getElementById('xmas-error');
+      const messageBox = document.getElementById('xmas-message-box');
+      // Registration closes after 2027-03-31 (Vilnius time)
+      const isClosed = Date.now() >= new Date('2027-04-01T00:00:00+03:00').getTime();
+
+      const showMessage = (type, text) => {
+        messageBox.className = 'mt-5 rounded-xl px-4 py-3 text-sm border ' +
+          (type === 'success' ? 'bg-green-100 text-green-800 border-green-300' : 'bg-red-100 text-red-800 border-red-300');
+        messageBox.textContent = text;
+      };
+
+      if (isClosed) {
+        form.classList.add('hidden');
+        showMessage('error', 'Registracija dovanai baigėsi 2027 m. kovo 31 d. Dėkojame!');
+        return;
+      }
+
+      const requiredFields = ['xmas-name', 'xmas-company', 'xmas-email', 'xmas-terms'].map((id) => document.getElementById(id));
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      const validate = () => {
+        let valid = true;
+        requiredFields.forEach((field) => {
+          const ok = field.type === 'checkbox'
+            ? field.checked
+            : field.value.trim() !== '' && (field.type !== 'email' || emailRegex.test(field.value.trim()));
+          field.classList.toggle('border-red-500', !ok);
+          if (!ok) valid = false;
+        });
+        errorText.classList.toggle('hidden', valid);
+        return valid;
+      };
+
+      let isSubmitting = false;
+
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (isSubmitting || !validate()) return;
+
+        const data = new FormData(form);
+        if (data.get('website')) {
+          form.reset();
+          showMessage('success', 'Ačiū! Jūsų registracija priimta.');
+          return;
+        }
+
+        isSubmitting = true;
+        submitButton.disabled = true;
+        submitButton.textContent = 'Siunčiama...';
+        messageBox.classList.add('hidden');
+
+        const wishes = String(data.get('message') || '').trim();
+        const payload = {
+          name: String(data.get('name')).trim(),
+          company: String(data.get('company')).trim(),
+          email: String(data.get('email')).trim(),
+          phone: String(data.get('phone') || '').trim(),
+          message: 'Kalėdinė dovana 200 €.' + (wishes ? ' Pageidaujami darbai: ' + wishes : ''),
+          source: 'Naujienlaiškio',
+          form_source: 'Leads iš naujienlaiškio: Kalėdinė dovana 200 €',
+          newsletterConsent: false
+        };
+
+        let recaptchaToken = 'dev-mode-token';
+        try {
+          if (typeof grecaptcha !== 'undefined') {
+            recaptchaToken = await grecaptcha.execute('6LcP6_ArAAAAAGeVnrM_7mlRq2cjrC6l4Xifj0qQ', { action: 'xmas_gift_registration' });
+          }
+        } catch (err) {
+          console.warn('reCAPTCHA failed:', err);
+        }
+
+        try {
+          const response = await fetch('/api/crm', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-Recaptcha-Token': recaptchaToken },
+            body: JSON.stringify(payload)
+          });
+          if (!(response.ok || [502, 503, 504].includes(response.status))) {
+            throw new Error('Request failed: ' + response.status);
+          }
+          form.reset();
+          showMessage('success', 'Ačiū! Jūsų registracija dovanai priimta. Mūsų atstovai netrukus susisieks su jumis.');
+        } catch (error) {
+          console.error(error);
+          showMessage('error', 'Įvyko klaida. Bandykite dar kartą arba parašykite mums info@vecticum.com.');
+        } finally {
+          isSubmitting = false;
+          submitButton.disabled = false;
+          submitButton.textContent = 'Gauti dovaną';
+        }
+      });
+    })();
+  </script>
+</MainLayout>
+
+<style>
+  .xmas-input {
+    width: 100%;
+    padding: 0.75rem;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .xmas-input:focus {
+    outline: none;
+    border-color: transparent;
+    box-shadow: 0 0 0 2px #C81E6A;
+  }
+  .xmas-input.border-red-500 {
+    border-color: #ef4444;
+  }
+  .xmas-dots {
+    background-image: radial-gradient(#F2C879 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+  }
+</style>

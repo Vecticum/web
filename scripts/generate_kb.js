@@ -78,6 +78,7 @@ function walk(dir, out = []) {
     if (e.isDirectory()) { walk(p, out); continue; }
     if (!/\.(md|mdx|astro)$/i.test(e.name)) continue;
     if (e.name.startsWith('_')) continue;
+    if (e.name === 'kaledine-dovana.astro') continue;
     out.push(p);
   }
   return out;
