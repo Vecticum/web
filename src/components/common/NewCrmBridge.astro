@@ -1,0 +1,67 @@
+<script>
+  import {
+    DELIVERY_LOG_PATH,
+    NEW_CRM_ALLOWED_ORIGINS,
+    createNewCrmClient,
+    createUuid,
+    type DeliveryEvent,
+    type LeadFields,
+    type StorageLike,
+  } from '../../utils/newCrm';
+
+  interface QueueItem {
+    primaryStatus: number;
+    fields: LeadFields;
+  }
+
+  type Queue = { push: (...items: QueueItem[]) => number };
+
+  const win = window as Window & { vecticumCrmQueue?: QueueItem[] | Queue };
+
+  const getStorage = (): StorageLike | null => {
+    try {
+      return window.sessionStorage;
+    } catch {
+      return null;
+    }
+  };
+
+  const report = (event: DeliveryEvent) => {
+    fetch(DELIVERY_LOG_PATH, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(event),
+      credentials: 'same-origin',
+      keepalive: true,
+    }).catch(() => {});
+  };
+
+  // CRM accepts only production origins, so local and preview builds never create records there.
+  const enabled = NEW_CRM_ALLOWED_ORIGINS.includes(window.location.origin);
+
+  const client = createNewCrmClient({
+    fetch: window.fetch.bind(window),
+    storage: getStorage(),
+    uuid: () => createUuid(),
+    report,
+  });
+
+  const handle = (item: QueueItem) => {
+    if (!item || typeof item !== 'object') return;
+    if (!enabled) {
+      console.info('[new-crm] skipped: this origin is not accepted by the new CRM');
+      return;
+    }
+    client.submit(item.primaryStatus, item.fields).catch(() => {});
+  };
+
+  const queued = win.vecticumCrmQueue;
+  win.vecticumCrmQueue = {
+    push: (...items: QueueItem[]) => {
+      items.forEach(handle);
+      return items.length;
+    },
+  };
+  if (Array.isArray(queued)) queued.forEach(handle);
+  if (enabled) client.resumePending().catch(() => {});
+</script>

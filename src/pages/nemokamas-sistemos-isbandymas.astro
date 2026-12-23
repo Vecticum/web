@@ -511,6 +511,19 @@ const seoDescription = "Išbandykite Vecticum dokumentų ir personalo valdymo si
         body: JSON.stringify(payload)
       });
 
+      // Queued for the new Vecticum CRM only if /api/crm accepted it; no placeholder name is sent there.
+      (window.vecticumCrmQueue = window.vecticumCrmQueue || []).push({
+        primaryStatus: response.status,
+        fields: {
+          company: payload.company,
+          email: payload.email,
+          message: payload.message,
+          source: payload.form_source,
+          newsletterConsent: payload.newsletterConsent === true,
+          website: honeypot ? honeypot.value : ''
+        }
+      });
+
       document.getElementById('confirmed-email').textContent = formData.email;
       showStep('success');
     } catch (error) {

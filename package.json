@@ -8,7 +8,8 @@
     "preview": "astro preview",
     "astro": "astro",
     "kb:build": "node scripts/generate_kb.js",
-    "prebuild": "node scripts/generate_kb.js"
+    "prebuild": "node scripts/generate_kb.js",
+    "test": "vitest run"
   },
   "dependencies": {
     "@astrojs/alpinejs": "^0.4.3",
@@ -30,7 +31,8 @@
   "devDependencies": {
     "@astrojs/ts-plugin": "^1.10.4",
     "@tailwindcss/typography": "^0.5.16",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
   },
   "packageManager": "pnpm@9.13.0"
 }

@@ -2547,6 +2547,20 @@ import SolutionSearch from "./SolutionSearch.astro";
             const isTimeoutError = response.status === 504 || response.status === 502 || response.status === 503;
             
             if (response.ok || isTimeoutError) {
+              // Also queued for the new Vecticum CRM; this form has no name field, so no name is sent there.
+              (window.vecticumCrmQueue = window.vecticumCrmQueue || []).push({
+                primaryStatus: response.status,
+                fields: {
+                  position: data.position,
+                  company: data.company,
+                  phone: data.phone,
+                  email: data.email,
+                  message: data.message,
+                  source: data.form_source,
+                  newsletterConsent: data.newsletterConsent === true,
+                  website: ''
+                }
+              });
               // Click handler prevents the native submit, so GA4 form interactions never sees this form
               (window.dataLayer = window.dataLayer || []).push({
                 event: 'form_submit',

@@ -243,6 +243,20 @@ const seoDescription =
           if (!(response.ok || [502, 503, 504].includes(response.status))) {
             throw new Error('Request failed: ' + response.status);
           }
+          // New CRM gets only the client's own text; the gift is identified by source.
+          (window.vecticumCrmQueue = window.vecticumCrmQueue || []).push({
+            primaryStatus: response.status,
+            fields: {
+              name: payload.name,
+              company: payload.company,
+              phone: payload.phone,
+              email: payload.email,
+              message: wishes,
+              source: payload.form_source,
+              newsletterConsent: false,
+              website: String(data.get('website') || '')
+            }
+          });
           form.reset();
           showMessage('success', 'Ačiū! Jūsų registracija dovanai priimta. Mūsų atstovai netrukus susisieks su jumis.');
         } catch (error) {
