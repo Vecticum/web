@@ -160,11 +160,12 @@ export const POST: APIRoute = async ({ request }) => {
         // Get reCAPTCHA token from header
         const recaptchaToken = request.headers.get('x-recaptcha-token');
         
-        // Check if running in development mode (localhost)
-        const requestUrl = new URL(request.url);
-        const isDevelopment = requestUrl.hostname === 'localhost' || requestUrl.hostname === '127.0.0.1' || requestUrl.port === '4321' || requestUrl.port === '4322' || requestUrl.port === '4323';
+        // On Vercel request.url reports localhost, so dev mode also requires a dev build (`astro dev`).
+        const requestHost = request.headers.get('x-forwarded-host') || request.headers.get('host') || new URL(request.url).host;
+        const requestHostname = requestHost.replace(/:\d+$/, '');
+        const isDevelopment = import.meta.env.DEV === true && (requestHostname === 'localhost' || requestHostname === '127.0.0.1');
         
-        console.log(`Request from: ${requestUrl.hostname}:${requestUrl.port}, isDevelopment: ${isDevelopment}`);
+        console.log(`Request from: ${requestHost}, isDevelopment: ${isDevelopment}`);
         
         // Skip reCAPTCHA validation entirely in development
         let recaptchaPassedInProduction = false;

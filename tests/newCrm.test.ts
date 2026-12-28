@@ -386,6 +386,18 @@ describe('abi sistemos: /api/crm (KOMMO) ir naujasis CRM', () => {
     expect(kommoLeadCalls()).toHaveLength(0);
     expect(newCrmCalls()).toHaveLength(0);
   });
+
+  it('gamyboje (Vercel request.url = localhost) reCAPTCHA nepraleidžiama', async () => {
+    vi.stubEnv('DEV', false);
+    const request = new Request('http://localhost/api/crm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-forwarded-host': 'vecticum.lt' },
+      body: JSON.stringify(formData('be-recaptcha@imone.lt')),
+    });
+    const response = await crmPost({ request } as unknown as Parameters<typeof crmPost>[0]);
+    expect(response.status).toBe(400);
+    expect(kommoLeadCalls()).toHaveLength(0);
+  });
 });
 
 describe('/api/crm-delivery-log', () => {
