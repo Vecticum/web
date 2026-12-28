@@ -426,4 +426,16 @@ describe('/api/crm-delivery-log', () => {
     const response = await post({ event: 'delivered', submissionId: null, source: 'x', status: 201, attempt: 1, reason: null }, { Origin: 'https://evil.example' });
     expect(response.status).toBe(403);
   });
+
+  it('priima įvykį, kai Vercel request.url rodo localhost, o Host yra vecticum.lt', async () => {
+    vi.spyOn(console, 'info').mockImplementation(() => {});
+    const response = await deliveryLogPost({
+      request: new Request('http://localhost/api/crm-delivery-log', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: 'https://vecticum.lt', 'x-forwarded-host': 'vecticum.lt' },
+        body: JSON.stringify({ event: 'delivered', submissionId: null, source: 'x', status: 201, attempt: 1, reason: null }),
+      }),
+    } as unknown as Parameters<typeof deliveryLogPost>[0]);
+    expect(response.status).toBe(204);
+  });
 });

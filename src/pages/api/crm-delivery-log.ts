@@ -26,7 +26,17 @@ function isRateLimited(ip: string, nowMs: number): boolean {
 // Receives new-CRM delivery outcomes from browsers. Only the validated, PII-free event is logged.
 export const POST: APIRoute = async ({ request }) => {
   const origin = request.headers.get('origin');
-  if (origin && origin !== new URL(request.url).origin) return empty(403);
+  // On Vercel request.url reports localhost, so compare against the forwarded host instead.
+  const host = request.headers.get('x-forwarded-host') || request.headers.get('host') || new URL(request.url).host;
+  if (origin) {
+    let originHost = '';
+    try {
+      originHost = new URL(origin).host;
+    } catch {
+      return empty(403);
+    }
+    if (originHost !== host) return empty(403);
+  }
 
   const ip = (request.headers.get('x-forwarded-for') || '').split(',')[0].trim() || 'unknown';
   if (isRateLimited(ip, Date.now())) return empty(429);
