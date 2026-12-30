@@ -206,7 +206,7 @@ const seoDescription = "Išbandykite Vecticum dokumentų ir personalo valdymo si
             <p class="text-red-500 text-sm mt-3 hidden text-center" id="email-error">Iveskite teisinga el. pasto adresa</p>
             
             <label for="nl-consent" class="flex items-start gap-3 mt-6 text-sm text-gray-600 leading-relaxed cursor-pointer select-none">
-              <input id="nl-consent" type="checkbox" class="mt-0.5 h-5 w-5 rounded border-gray-300 text-[#C81F6A] focus:ring-[#C81F6A] focus:ring-2 focus:ring-offset-0" />
+              <input id="nl-consent" type="checkbox" checked class="mt-0.5 h-5 w-5 rounded border-gray-300 text-[#C81F6A] focus:ring-[#C81F6A] focus:ring-2 focus:ring-offset-0" />
               <span>Noriu gauti naujienas apie Vecticum produktus ir pasiulymus el. pastu.</span>
             </label>
           </div>
@@ -428,9 +428,11 @@ const seoDescription = "Išbandykite Vecticum dokumentų ir personalo valdymo si
   // Newsletter consent sync
   const consentCheckbox = document.getElementById('nl-consent');
   const consentField = form.querySelector('[data-newsletter-consent]');
-  consentCheckbox?.addEventListener('change', () => {
-    if (consentField) consentField.value = consentCheckbox.checked ? 'true' : 'false';
-  });
+  const syncConsent = () => {
+    if (consentField && consentCheckbox) consentField.value = consentCheckbox.checked ? 'true' : 'false';
+  };
+  syncConsent();
+  consentCheckbox?.addEventListener('change', syncConsent);
 
   // Enter key to advance
   document.getElementById('company-input')?.addEventListener('keydown', (e) => {
